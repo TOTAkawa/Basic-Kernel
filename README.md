@@ -1,21 +1,55 @@
-1. Título e Descrição
-   Basikernel v0.1
-   Um kernel básico de 16 bits escrito em NASM Assembly para arquitetura x86.
+1# 💻 Basikernel v0.1
 
-2. O que ele faz (Funcionalidades)
-   Bootloader Próprio: Carrega no setor de boot (MBR) com a assinatura 0xAA55.
-   Drivers Modulares: Separação de funções de vídeo (screen.asm) e periféricos (mouse.asm).
-   Interatividade: Shell básico que realiza o echo de caracteres via interrupção 16h.
-   Estabilidade: Gerenciamento de pilha (Stack) e loop de execução estável com hlt.
+A functional, low-level 16-bit basic kernel and custom bootloader written in **NASM Assembly** for the x86 architecture. 
 
-3. Como rodar (Setup)
-   "Desenvolvido em ambiente Ubuntu utilizando Bochs e NASM."
-   bash
+This project demonstrates bare-metal execution, custom hardware drivers, modular code separation, and interactive shell implementation using real-mode BIOS interrupts.
 
-# Compilação
+## 🛠️ System Architecture & Features
 
+- **Custom Bootloader (MBR):** Loads directly into the Master Boot Record (first sector) utilizing the standard `0xAA55` boot signature.
+- **Modular Drivers Layout:** Complete separation of concerns with dedicated video functions (`screen.asm`) and peripheral integration (`mouse.asm`).
+- **Interactive Command Shell:** A basic terminal interface that reads keyboard inputs and handles character echoing via the native BIOS `int 16h` interrupt.
+- **System Stability:** Implements manual Stack management and an execution loop with the `hlt` instruction to optimize CPU idle cycles.
+
+## 📦 Project Structure
+
+```text
+basikernel/
+├── .gitignore          # Blocks build binaries from version control
+├── LICENSE             # MIT License
+├── README.md           # Documentation
+├── .bochsrc            # Bochs emulator configuration file
+├── boot/
+│   └── boot.asm        # Main assembly source code
+├── drivers/
+│   ├── screen.asm      # Modular video driver routines
+│   └── mouse.asm       # Modular peripheral driver routines
+└── build/              # Output directory for compiled image binaries
+```
+
+## 🚀 Compilation & Emulation Setup
+
+*Developed and tested inside a Linux environment using the **NASM** compiler and **Bochs** x86 PC emulator.*
+
+### Prerequisites
+To build and run this kernel on an Ubuntu/Debian system, install the tools via `apt`:
+```bash
+sudo apt update && sudo apt install nasm bochs bochs-x
+```
+*(For Arch Linux systems, use: `sudo pacman -S nasm bochs`)*
+
+### 1. Compilation
+Compile the assembly source into a raw, executable boot sector binary:
+```bash
 nasm -f bin boot/boot.asm -o build/boot.bin
+```
 
-# Execução (Requer Bochs configurado)
-
+### 2. Emulation (Execution)
+Launch the kernel inside the hardware emulator using your custom local configuration file:
+```bash
 bochs -f .bochsrc -q
+```
+
+## 📄 License
+
+This hardware-level code is open-source software licensed under the **MIT License**.
