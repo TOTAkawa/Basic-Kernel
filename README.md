@@ -20,7 +20,7 @@ basikernel/
 ├── README.md           # Documentation
 ├── .bochsrc            # Bochs emulator configuration file
 ├── boot/
-│   └── boot.asm        # Main assembly source code
+│   └──boot.asm
 ├── drivers/
 │   ├── screen.asm      # Modular video driver routines
 │   └── mouse.asm       # Modular peripheral driver routines
